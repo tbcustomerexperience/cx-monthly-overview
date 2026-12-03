@@ -1,0 +1,83 @@
+{
+  "mes": "2026-09",
+  "nota_piloto": "Mês de referência para validar a API do Zendesk — só Indicadores Operacionais e CSAT, copiados do relatório de setembro.",
+  "operacao": {
+    "contatos": 1423,
+    "tmr": 5,
+    "backlog": 128,
+    "sla": 80,
+    "problemas": 154,
+    "entrega": 81,
+    "fonte": "manual",
+    "motivos": [
+      {
+        "nome": "Vendas",
+        "pct": 14
+      },
+      {
+        "nome": "Disponibilidade de Produto",
+        "pct": 13
+      },
+      {
+        "nome": "Informações de loja física",
+        "pct": 11
+      },
+      {
+        "nome": "Problemas na Entrega",
+        "pct": 7
+      },
+      {
+        "nome": "Dúvidas Lista de Casamento",
+        "pct": 4
+      },
+      {
+        "nome": "Demais motivos",
+        "pct": 51
+      }
+    ],
+    "lista_problemas": [
+      {
+        "nome": "Problemas na Entrega",
+        "pct": 53
+      },
+      {
+        "nome": "Produto com Defeito",
+        "pct": 17
+      },
+      {
+        "nome": "Falta de Produto",
+        "pct": 10
+      },
+      {
+        "nome": "Reclame Aqui",
+        "pct": 7
+      },
+      {
+        "nome": "Produto com Avaria",
+        "pct": 5
+      },
+      {
+        "nome": "Outros problemas",
+        "pct": 8
+      }
+    ]
+  },
+  "csat": {
+    "mes": 96,
+    "acumulado": 89,
+    "respostas_acum": 1329,
+    "taxa_envio": 49,
+    "taxa_resposta": 18,
+    "fonte": "manual"
+  },
+  "secoes_ocultas": [
+    "reclameaqui",
+    "analise_trocas",
+    "redes_tb",
+    "listening_tb",
+    "aconteceu_tb",
+    "redes_perf",
+    "listening_perf",
+    "aconteceu_perf"
+  ]
+}

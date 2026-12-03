@@ -1,0 +1,464 @@
+{
+  "mes": "2026-10",
+  "operacao": {
+    "contatos": null,
+    "tmr": null,
+    "backlog": null,
+    "sla": null,
+    "problemas": null,
+    "entrega": null,
+    "fonte": "zendesk",
+    "motivos": [],
+    "lista_problemas": []
+  },
+  "csat": {
+    "mes": null,
+    "acumulado": null,
+    "respostas_acum": null,
+    "taxa_envio": null,
+    "taxa_resposta": null,
+    "fonte": "zendesk"
+  },
+  "reclameaqui": {
+    "reputacao": "ÓTIMO",
+    "nota": 9.3,
+    "respondidas": 94,
+    "voltariam": 93.8,
+    "solucao": 96.9,
+    "nota_consumidor": 8.78,
+    "motivos": [
+      {
+        "motivo": "Baixa Qualidade",
+        "reclamacoes": 4,
+        "respondidas": 75,
+        "avaliadas": 50,
+        "resolvidas": 100,
+        "voltaria": 100,
+        "nota": 9.5
+      },
+      {
+        "motivo": "Produto com defeito",
+        "reclamacoes": 3,
+        "respondidas": 100,
+        "avaliadas": 66.67,
+        "resolvidas": 100,
+        "voltaria": 100,
+        "nota": 10
+      },
+      {
+        "motivo": "Atendimento Loja",
+        "reclamacoes": 3,
+        "respondidas": 100,
+        "avaliadas": 66.67,
+        "resolvidas": 100,
+        "voltaria": 100,
+        "nota": 10
+      },
+      {
+        "motivo": "Atraso na entrega",
+        "reclamacoes": 1,
+        "respondidas": 100,
+        "avaliadas": 100,
+        "resolvidas": 100,
+        "voltaria": 100,
+        "nota": 10
+      }
+    ]
+  },
+  "trocas": {
+    "motivos": [
+      {
+        "nome": "Desistência ou Arrependimento",
+        "pct": 66
+      },
+      {
+        "nome": "Produto com Defeito",
+        "pct": 14
+      },
+      {
+        "nome": "Recebi um produto errado",
+        "pct": 8
+      },
+      {
+        "nome": "Problemas na Entrega",
+        "pct": 7
+      },
+      {
+        "nome": "Produto Avariado",
+        "pct": 3
+      }
+    ],
+    "arrependimento": {
+      "base_qtd": 71,
+      "itens": [
+        [
+          "Taça Sobremesa Eclipse Verde",
+          10,
+          1800
+        ],
+        [
+          "Xícara de Chá Cravo e Canela",
+          8,
+          1200
+        ],
+        [
+          "Xícara de Café Pomar de Jabuticabeiras",
+          8,
+          720
+        ],
+        [
+          "Chá Verde Refil para Difusor de Ambiente 290ml",
+          5,
+          1700
+        ],
+        [
+          "Jogo Americano Guaecá Natural",
+          4,
+          320
+        ],
+        [
+          "Prato de Sobremesa Pomar de Jabuticabeiras",
+          4,
+          520
+        ],
+        [
+          "Aparelho de Jantar Pomar de Jabuticabeiras 18 peças",
+          4,
+          10560
+        ],
+        [
+          "Chá Branco Vela Porcelana Branca 220g",
+          4,
+          1360
+        ],
+        [
+          "Refil Difusor para Carro Chá Branco 1,5g",
+          3,
+          480
+        ],
+        [
+          "Taça Champagne Eclipse Verde",
+          2,
+          360
+        ],
+        [
+          "Set Xícaras de Café Borboleta 6 peças",
+          2,
+          1580
+        ],
+        [
+          "Moringa Eclipse Verde",
+          2,
+          760
+        ],
+        [
+          "Taça Vinho Eclipse Verde",
+          2,
+          420
+        ],
+        [
+          "Difusor para Carro",
+          2,
+          840
+        ]
+      ]
+    },
+    "defeito": {
+      "base_qtd": 13,
+      "itens": [
+        [
+          "Difusor para Carro",
+          4,
+          1680
+        ],
+        [
+          "Difusor Elétrico Seixos",
+          2,
+          1460
+        ],
+        [
+          "Difusor Elétrico Colmeia",
+          1,
+          650
+        ],
+        [
+          "Set Galheteiro Oliva 2 Peças",
+          1,
+          300
+        ],
+        [
+          "Set Xícara de Café Eclipse 4 Peças",
+          1,
+          690
+        ],
+        [
+          "Travessa Redonda Mediterrâneo Ouro",
+          1,
+          940
+        ],
+        [
+          "Xícara de Café Tramas",
+          1,
+          130
+        ],
+        [
+          "Porta Aperitivo Tartaruga",
+          1,
+          700
+        ],
+        [
+          "Prato de Sobremesa Pomar de Jabuticabeiras",
+          1,
+          130
+        ]
+      ]
+    }
+  },
+  "redes": {
+    "tb": {
+      "nome": "Tania Bulhões",
+      "proprias": {
+        "seguidores": {
+          "v": 884000,
+          "var": 0.66
+        },
+        "engajamento": {
+          "v": 5.61,
+          "var": 14.42
+        },
+        "visualizacoes": {
+          "v": 1300000,
+          "var": 43
+        },
+        "nao_seguidores": {
+          "v": 27,
+          "var": 79
+        }
+      },
+      "posts": [
+        {
+          "img": "img/2026-10/tb-post-1.jpg",
+          "titulo": "Lançamento Oásis",
+          "texto": "O conteúdo alcançou mais de 800 mil visualizações e ganhou grande destaque pelo alto nível de engajamento, especialmente pelo volume de comentários. O lançamento da coleção Oásis, apresentado por Tania, despertou o interesse do público ao revelar os bastidores do processo criativo, as inspirações e os detalhes que deram vida à nova coleção, fortalecendo a conexão com a história e a essência da marca."
+        }
+      ],
+      "listening": {
+        "publicacoes": {
+          "v": 494,
+          "var": -19
+        },
+        "usuarios": {
+          "v": 315,
+          "var": -30
+        },
+        "alcance": {
+          "v": 2204284,
+          "var": -23
+        },
+        "sentimento": {
+          "v": 88,
+          "var": null
+        }
+      },
+      "ranking": [
+        {
+          "rede": "IG",
+          "perfil": "taniabulhoes"
+        },
+        {
+          "rede": "IG",
+          "perfil": "taniabulhoesperfumes"
+        },
+        {
+          "rede": "IG",
+          "perfil": "renataporto"
+        },
+        {
+          "rede": "IG",
+          "perfil": "leilarestaurante"
+        },
+        {
+          "rede": "IG",
+          "perfil": "Adriana Chaia"
+        },
+        {
+          "rede": "IG",
+          "perfil": "Rede Frânces FM"
+        },
+        {
+          "rede": "IG",
+          "perfil": "raf_albuquerque"
+        },
+        {
+          "rede": "IG",
+          "perfil": "Heaven"
+        },
+        {
+          "rede": "IG",
+          "perfil": "IGUARIA SP"
+        },
+        {
+          "rede": "IG",
+          "perfil": "vickyconstantinesco"
+        }
+      ],
+      "destaques": [
+        {
+          "img": "img/2026-10/tb-sl-1.jpg",
+          "perfil": "@vamosreceber",
+          "texto": "A influenciadora Thais Alves Galvão produziu um conteúdo unindo uma tarde especial na Loja Conceito, celebrando a beleza dos encontros e os gestos que transformam momentos em experiências memoráveis."
+        },
+        {
+          "img": "img/2026-10/tb-sl-2.jpg",
+          "perfil": "@carolinabing",
+          "texto": "Um outro conteúdo de destaque foi o da influenciadora Carolina, onde ela montou a sua lista de casamento com produtos da marca para o seu dia mais que especial."
+        },
+        {
+          "img": "img/2026-10/tb-sl-3.jpg",
+          "perfil": "@nataliaemurilo",
+          "texto": "Também se destacou o conteúdo do casal Natalia e Murilo, onde utilizaram copos, pratos e guardanapo da marca para um jantar em um sábado."
+        }
+      ],
+      "aconteceu": [
+        {
+          "img": "img/2026-10/tb-redes-1.jpg",
+          "titulo": "Gabriella Bobato apresenta a nova inauguração da loja de Balneario Shopping",
+          "texto": "A influenciadora compartilhou a inauguração da nova loja Tania Bulhões no Balneário Shopping, apresentando o espaço e celebrando a chegada da marca ao empreendimento."
+        },
+        {
+          "img": "img/2026-10/tb-redes-2.jpg",
+          "titulo": "Dica da Kika: a beleza da brasilidade à mesa",
+          "texto": "A influenciadora compartilhou dicas de mesa posta, destacando a beleza da brasilidade por meio da coleção Alma do Cerrado, valorizando as peças e sua inspiração na composição da mesa."
+        },
+        {
+          "img": "img/2026-10/tb-redes-3.jpg",
+          "titulo": "Lari Duarte prepara a mesa posta para receber a família para churrasco",
+          "texto": "A influenciadora compartilhou a preparação de uma mesa posta especial para receber a família em um churrasco, utilizando peças Tania Bulhões na composição e marcando a marca no conteúdo."
+        }
+      ]
+    },
+    "perfumes": {
+      "nome": "Tania Bulhões Perfumes",
+      "proprias": {
+        "seguidores": {
+          "v": 135000,
+          "var": 0.47
+        },
+        "engajamento": {
+          "v": 12.5,
+          "var": null
+        },
+        "visualizacoes": {
+          "v": 235000,
+          "var": null
+        },
+        "nao_seguidores": {
+          "v": 72,
+          "var": null
+        }
+      },
+      "posts": [
+        {
+          "img": "img/2026-10/perf-post-1.jpg",
+          "titulo": "Processo criativo de Tania Bulhões",
+          "texto": "O post de destaque do mês traz a própria fundadora em seu espaço de criação, evidenciando que desenhar e criar é o processo de transformar referências vividas em cada coleção. A publicação gerou uma excelente repercussão e forte conexão com o público: foram 488 curtidas e 70 comentários, o que demonstra o carinho do público com a marca."
+        }
+      ],
+      "listening": {
+        "publicacoes": {
+          "v": 31,
+          "var": -42
+        },
+        "usuarios": {
+          "v": 24,
+          "var": -48
+        },
+        "alcance": {
+          "v": 209014,
+          "var": -55
+        },
+        "sentimento": {
+          "v": 84,
+          "var": null
+        }
+      },
+      "ranking": [
+        {
+          "rede": "IG",
+          "perfil": "pribarreto"
+        },
+        {
+          "rede": "IG",
+          "perfil": "taniabulhoesperfumes"
+        },
+        {
+          "rede": "IG",
+          "perfil": "vamosreceber"
+        },
+        {
+          "rede": "IG",
+          "perfil": "dicaseachadosdaanie"
+        },
+        {
+          "rede": "IG",
+          "perfil": "drataisvenancio"
+        },
+        {
+          "rede": "IG",
+          "perfil": "casasuloficial"
+        },
+        {
+          "rede": "IG",
+          "perfil": "vilaromanashopping"
+        },
+        {
+          "rede": "IG",
+          "perfil": "helenamattos"
+        }
+      ],
+      "destaques": [
+        {
+          "img": "img/2026-10/perf-sl-1.jpg",
+          "perfil": "@pribarreto",
+          "texto": "A influenciadora Pri Barreto produziu um conteúdo durante a inauguração do gazebo no Praiamar Shopping, apresentando as fragrâncias para casa e cuidados pessoais, além dos difusores e das peças para mesa. Também destacou o clássico Chá Branco 20 anos e convidou o público a conhecer o novo espaço."
+        },
+        {
+          "img": "img/2026-10/perf-sl-2.jpg",
+          "perfil": "@helenamattos",
+          "texto": "Outro conteúdo de destaque foi o da influenciadora Helena Mattos, que visitou a Loja Conceito, em São Paulo, para conhecer e celebrar a coleção Chá Branco 20 anos, apresentando os detalhes da linha e sua história."
+        },
+        {
+          "img": "img/2026-10/perf-sl-3.jpg",
+          "perfil": "@karenfilietaz",
+          "texto": "Por fim, Karen Filietaz compartilhou dicas de limpeza e organização, mostrando como deixar seu lavabo ainda mais especial com produtos da marca, como sabonete, hidratante e difusor, que complementam o ambiente e aliam cuidado e sofisticação."
+        }
+      ],
+      "aconteceu": [
+        {
+          "img": "img/2026-10/perf-redes-1.jpg",
+          "titulo": "20 anos de Chá Branco",
+          "texto": "A influenciadora Karen Filietaz esteve presente na comemoração dos 20 anos de Chá Branco, onde apresentou as novidades da coleção e destacou os detalhes que celebram a trajetória dessa fragrância tão especial."
+        },
+        {
+          "img": "img/2026-10/perf-redes-2.jpg",
+          "titulo": "Perfumes nacionais mais elegantes da minha coleção",
+          "texto": "A influenciadora Annie também publicou um vídeo em que listou os 12 perfumes nacionais que considera mais elegantes. Entre eles, destacou o À Flor da Pele, tecendo elogios à fragrância e ressaltando sua sofisticação."
+        },
+        {
+          "img": "img/2026-10/perf-redes-3.jpg",
+          "titulo": "Cheiros da Tania Bulhões - 1989",
+          "texto": "O perfil Dicas e Achados da Annie publicou um conteúdo com dicas de perfumaria, destacando especialmente o perfume e o hidratante 1989 da marca. A publicação apresentou os produtos e ressaltou suas características."
+        }
+      ]
+    }
+  },
+  "resumo": {
+    "melhorou": null,
+    "atencao": null,
+    "acoes": [
+      "Validar os números de outubro puxados do Zendesk contra o Explore.",
+      "Confirmar se o export de Trocas & Devoluções de outubro está completo."
+    ]
+  },
+  "titulos": {}
+}

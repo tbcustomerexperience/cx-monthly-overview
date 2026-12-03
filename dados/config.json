@@ -1,0 +1,15 @@
+{
+  "metas": {
+    "csat": 90,
+    "sla": null,
+    "tmr": null,
+    "backlog": null,
+    "ra_nota": 8.0
+  },
+  "admin_senha": "tb2026",
+  "github": {
+    "owner": "tbcustomerexperience",
+    "repo": "cx-monthly-overview",
+    "branch": "main"
+  }
+}
