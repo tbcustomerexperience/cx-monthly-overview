@@ -1,0 +1,91 @@
+{
+  "2026-01": {
+    "contatos": 1435,
+    "problemas": 338,
+    "entrega": 89,
+    "csat": 90,
+    "troca": 24513,
+    "devolucao": 53992
+  },
+  "2026-02": {
+    "contatos": 1415,
+    "problemas": 184,
+    "entrega": 48,
+    "csat": 82,
+    "troca": 10863,
+    "devolucao": 42546
+  },
+  "2026-03": {
+    "contatos": 1384,
+    "problemas": 164,
+    "entrega": 43,
+    "csat": 83,
+    "troca": 20881,
+    "devolucao": 45565
+  },
+  "2026-04": {
+    "contatos": 1197,
+    "problemas": 95,
+    "entrega": 37,
+    "csat": 87,
+    "troca": 12040,
+    "devolucao": 25898
+  },
+  "2026-05": {
+    "contatos": 1270,
+    "problemas": 93,
+    "entrega": 29,
+    "csat": 92,
+    "troca": 9634,
+    "devolucao": 30376
+  },
+  "2026-06": {
+    "contatos": 1089,
+    "problemas": 92,
+    "entrega": 46,
+    "csat": 91,
+    "troca": 12711,
+    "devolucao": 26630
+  },
+  "2026-07": {
+    "contatos": 1240,
+    "problemas": 130,
+    "entrega": 56,
+    "csat": 93,
+    "troca": 14265,
+    "devolucao": 58640,
+    "tmr": 4,
+    "backlog": 96,
+    "sla": 79
+  },
+  "2026-08": {
+    "contatos": 1505,
+    "problemas": 256,
+    "entrega": 154,
+    "csat": 91,
+    "troca": 13795,
+    "devolucao": 50008,
+    "tmr": 5,
+    "backlog": 161,
+    "sla": 78,
+    "ra_nota": 8.6,
+    "csat_acum": 88
+  },
+  "2026-09": {
+    "contatos": 1423,
+    "problemas": 154,
+    "entrega": 81,
+    "csat": 96,
+    "troca": 24040,
+    "devolucao": 40495,
+    "tmr": 5,
+    "backlog": 128,
+    "sla": 80,
+    "csat_acum": 89
+  },
+  "2026-10": {
+    "troca": 4770,
+    "devolucao": 20970,
+    "ra_nota": 9.3
+  }
+}
