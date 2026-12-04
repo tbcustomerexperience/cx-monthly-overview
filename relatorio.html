@@ -261,7 +261,7 @@ body.edit #abar{display:flex}body.edit #deck{top:54px}
 <body>
 <div id="loading">Carregando relatório…</div>
 <aside id="side">
-  <div class="brand"><div class="b1">TANIA BULHÕES · CX</div>
+  <div class="brand"><a class="b1" href="./" title="Voltar para a capa" style="color:#fff;text-decoration:none">TANIA BULHÕES · CX</a>
     <select id="mesSel" aria-label="Mês do relatório"></select></div>
   <ul id="nav"></ul>
 </aside>
@@ -318,6 +318,7 @@ body.edit #abar{display:flex}body.edit #deck{top:54px}
       <div><label>Nota RA ≥</label><input id="mtRa" inputmode="decimal"></div>
     </div>
     <h4 style="margin-top:18px">Outras ações</h4>
+    <button type="button" class="pbtn" id="importarZip">Importar pacote de meses (.zip)</button><input type="file" id="zipIn" accept=".zip" hidden>
     <button type="button" class="pbtn sec" id="baixarJson">Baixar dados (.json)</button>
     <button type="button" class="pbtn sec" id="descartar">Descartar alterações não publicadas</button>
   </div>
@@ -877,7 +878,7 @@ $('#editBtn').onclick=()=>{
   if(!EDIT){$('#senhaBox').style.display='flex';$('#senhaIn').value='';$('#senhaErr').textContent='';$('#senhaIn').focus();return}
   setEdit(false);
 };
-function setEdit(on){EDIT=on;document.body.classList.toggle('edit',EDIT);$('#editBtn').textContent=EDIT?'Sair da edição':'Ativar edição';if(!EDIT){$('#abLog').hidden=true}render();barra()}
+function setEdit(on){EDIT=on;try{on?sessionStorage.setItem('cxov-edit','1'):sessionStorage.removeItem('cxov-edit')}catch(e){}document.body.classList.toggle('edit',EDIT);$('#editBtn').textContent=EDIT?'Sair da edição':'Ativar edição';if(!EDIT){$('#abLog').hidden=true}render();barra()}
 $('#senhaForm').onsubmit=e=>{e.preventDefault();if($('#senhaIn').value===(CFG.admin_senha||'tb2026')){$('#senhaBox').style.display='none';setEdit(true)}else $('#senhaErr').textContent='Senha incorreta.'};
 $('#senhaCancel').onclick=()=>{$('#senhaBox').style.display='none'};
 /* ---------- barra de edição ---------- */
@@ -1029,6 +1030,26 @@ $('#abNovo').onclick=()=>{
   if(!LIST.includes(nid))LIST.push(nid);
   ls('cxov-rascunho-'+nid,JSON.stringify({M:nm,H,metas:CFG.metas,novo:true,ts:Date.now()}));location.href='?mes='+nid;
 };
+/* importar pacote .zip (dados/ e img/) direto para o GitHub, nas pastas certas */
+$('#importarZip').onclick=()=>{fillConf();if(!$('#ghToken').value.trim()){logMsg('Preencha o Token do GitHub acima e clique em Salvar antes de importar.',false,'zip');return}$('#zipIn').click()};
+$('#zipIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#confBox').style.display='none';$('#abLogIn').innerHTML='';
+  try{
+    if(typeof JSZip==='undefined')await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('não consegui carregar o leitor de .zip'));document.head.append(sc)});
+    const z=await JSZip.loadAsync(f);
+    const ents=Object.values(z.files).filter(x=>!x.dir).map(x=>{const m=x.name.match(/(?:^|\/)((?:dados|img)\/.+)$/);return m?{x,path:m[1]}:null}).filter(Boolean);
+    if(!ents.length)throw new Error('o .zip não tem as pastas "dados" e "img"');
+    let novos=[];const mz=ents.find(e=>e.path==='dados/meses.json');if(mz){try{novos=JSON.parse(await mz.x.async('string'))}catch(err){}}
+    ents.forEach(e=>{const m=e.path.match(/^dados\/(\d{4}-\d{2})\.json$/);if(m)novos.push(m[1])});
+    const existentes=[...new Set(novos)].filter(m=>LIST.includes(m));
+    if(existentes.length&&!confirm('O pacote substitui meses já publicados: '+existentes.map(mesNome).join(', ')+'. Continuar?'))return;
+    let n=0;const lista=ents.filter(e=>e.path!=='dados/meses.json');
+    for(const e of lista){n++;logMsg(`Importando ${n}/${lista.length}: ${e.path}`,null,'zip');await ghPut(e.path,await e.x.async('base64'),'Importar '+e.path)}
+    LIST=[...new Set(LIST.concat(novos))].sort();
+    await ghPut('dados/meses.json',b64(JSON.stringify(LIST)),'Importar meses');
+    logMsg(`✓ ${lista.length} arquivos importados. Meses disponíveis: ${LIST.map(mesNome).join(', ')}. Recarregue a página em ~1 min.`,true,'zip');
+    $('#mesSel').innerHTML=LIST.slice().reverse().map(x=>`<option value="${x}" ${x===MID?'selected':''}>${mesNome(x)}</option>`).join('');
+  }catch(err){logMsg('Não foi possível importar: '+err.message,false,'zip')}
+};
 $('#baixarJson').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({mes:M,historico:H,config:CFG},null,2)],{type:'application/json'}));a.download='overview-cx-'+MID+'.json';a.click()};
 $('#descartar').onclick=()=>{if(confirm('Descartar as alterações não publicadas deste mês?')){ls('cxov-rascunho-'+MID,null);location.reload()}};
 
@@ -1087,6 +1108,7 @@ async function getJ(p){const r=await fetch(p+'?v='+Date.now(),{cache:'no-store'}
   const pid=prevId(MID);if(LIST.includes(pid)){try{const rp=ls('cxov-rascunho-'+pid);PM=rp?JSON.parse(rp).M:await getJ(`dados/${pid}.json`)}catch(e){PM=null}}
   $('#mesSel').innerHTML=LIST.slice().reverse().map(x=>`<option value="${x}" ${x===MID?'selected':''}>${mesNome(x)}</option>`).join('');
   render(false);
+  try{if(sessionStorage.getItem('cxov-edit')==='1')setEdit(true)}catch(e){}
   const h=location.hash.slice(1);const ix=SLIDES.findIndex(s=>s.id===h);if(ix>=0)go(ix,true);
   $('#loading').remove();
 })();

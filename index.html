@@ -87,107 +87,37 @@ footer{background:var(--paper);border-top:0;margin:0;padding:0 6vw 45px;text-ali
   <footer>Tania Bulhões · Customer Experience</footer>
 
 <script>
-/* Monta capa + histórico automaticamente a partir dos arquivos "mes-ano.html" do repositório.
-   Para publicar um mês novo basta subir o arquivo (ex: outubro-2026.html) — não precisa editar este index. */
+/* Capa + histórico montados a partir de dados/meses.json (os meses publicados pelo relatorio.html).
+   Ao publicar um mês novo no relatório, ele aparece aqui sozinho. */
 (function(){
-  var REPO_API = 'https://api.github.com/repos/tbcustomerexperience/cx-monthly-overview/contents/?ref=main';
-  var CACHE_KEY = 'cx-monthly-files-v1';
-  var CACHE_TTL = 5 * 60 * 1000; // 5 min
   var MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-  var INDEX = { janeiro:1, fevereiro:2, marco:3, 'março':3, abril:4, maio:5, junho:6, julho:7, agosto:8, setembro:9, outubro:10, novembro:11, dezembro:12 };
-
-  function parseFiles(names){
-    var out = [];
-    names.forEach(function(name){
-      var m = /^([a-zç]+)-(\d{4})\.html$/i.exec(name);
-      if(!m) return;
-      var mes = INDEX[m[1].toLowerCase()];
-      if(!mes) return;
-      out.push({ name:name, mes:mes, ano:parseInt(m[2],10) });
-    });
-    out.sort(function(a,b){ return (b.ano - a.ano) || (b.mes - a.mes); });
-    return out;
-  }
-
-  function readCache(ignoreTtl){
-    try{
-      var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-      if(c && c.names && (ignoreTtl || Date.now() - c.t < CACHE_TTL)) return c.names;
-    }catch(e){}
-    return null;
-  }
-  function writeCache(names){
-    try{ localStorage.setItem(CACHE_KEY, JSON.stringify({ t:Date.now(), names:names })); }catch(e){}
-  }
-
-  function fetchNames(){
-    var cached = readCache(false);
-    if(cached) return Promise.resolve(cached);
-    return fetch(REPO_API, { cache:'no-store' })
-      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function(list){
-        var names = list.filter(function(f){ return f.type === 'file'; }).map(function(f){ return f.name; });
-        writeCache(names);
-        return names;
-      })
-      .catch(function(err){
-        var stale = readCache(true);
-        if(stale) return stale;
-        throw err;
-      });
-  }
-
-  // Evita link quebrado: se o arquivo mais novo ainda não terminou de ser publicado, mostra o anterior.
-  function dropIfNotLive(files){
-    if(!files.length) return Promise.resolve(files);
-    return fetch('./' + encodeURI(files[0].name), { method:'HEAD', cache:'no-store' })
-      .then(function(r){ return r.ok ? files : files.slice(1); })
-      .catch(function(){ return files; });
-  }
-
   function pad(n){ return (n < 10 ? '0' : '') + n; }
-
-  function render(files){
-    var cur = document.getElementById('currentReport');
-    var list = document.getElementById('historyList');
-    var count = document.getElementById('historyCount');
-    if(!files.length){
-      cur.innerHTML = '<div class="date-badge"><span class="num">–</span></div><div class="info"><div class="label">Overview mensal</div><div class="month">Nenhum relatório publicado</div></div>';
-      list.innerHTML = '';
-      count.textContent = '';
-      return;
-    }
+  function link(id){ return './relatorio.html?mes=' + id; }
+  function render(ids){
+    var files = ids.filter(function(x){ return /^\d{4}-\d{2}$/.test(x); }).sort().reverse()
+      .map(function(id){ return { id:id, ano:+id.slice(0,4), mes:+id.slice(5,7) }; });
+    var cur = document.getElementById('currentReport'), list = document.getElementById('historyList'), count = document.getElementById('historyCount');
+    if(!files.length){ cur.querySelector('.month').textContent = 'Nenhum relatório publicado'; return; }
     var latest = files[0];
     cur.innerHTML =
       '<div class="date-badge"><span class="num">' + pad(latest.mes) + '</span><span class="yr">' + latest.ano + '</span></div>' +
       '<div class="info"><div class="label">Overview mensal</div><div class="month">' + MESES[latest.mes - 1] + ' ' + latest.ano + '</div></div>' +
-      '<a href="./' + encodeURI(latest.name) + '">Abrir relatório <span>›</span></a>';
-
+      '<a href="' + link(latest.id) + '">Abrir relatório <span>›</span></a>';
     var older = files.slice(1).reverse(); // do mais antigo para o mais novo
     count.textContent = older.length + (older.length === 1 ? ' relatório' : ' relatórios');
-    if(!older.length){
-      list.innerHTML = '<div class="history-empty">Nenhum mês arquivado ainda.</div>';
-      return;
-    }
+    if(!older.length){ list.innerHTML = '<div class="history-empty">Nenhum mês arquivado ainda.</div>'; return; }
     var html = '', year = null;
     older.forEach(function(f){
-      if(f.ano !== year){
-        if(year !== null) html += '</div></div>';
-        year = f.ano;
-        html += '<div class="year-group"><div class="year-label">' + f.ano + '</div><div class="history-grid">';
-      }
-      html += '<a class="history-card" href="./' + encodeURI(f.name) + '"><span class="month-name">' + MESES[f.mes - 1] + '</span><span class="arrow">→</span></a>';
+      if(f.ano !== year){ if(year !== null) html += '</div></div>'; year = f.ano;
+        html += '<div class="year-group"><div class="year-label">' + f.ano + '</div><div class="history-grid">'; }
+      html += '<a class="history-card" href="' + link(f.id) + '"><span class="month-name">' + MESES[f.mes - 1] + '</span><span class="arrow">→</span></a>';
     });
-    html += '</div></div>';
-    list.innerHTML = html;
+    list.innerHTML = html + '</div></div>';
   }
-
-  fetchNames()
-    .then(function(names){ return dropIfNotLive(parseFiles(names)); })
+  fetch('dados/meses.json?v=' + Date.now(), { cache:'no-store' })
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(render)
-    .catch(function(){
-      document.querySelector('#currentReport .month').textContent = 'Não foi possível carregar os relatórios agora. Recarregue a página em instantes.';
-    });
+    .catch(function(){ document.querySelector('#currentReport .month').textContent = 'Não foi possível carregar os relatórios agora. Recarregue a página em instantes.'; });
 })();
 </script>
 
