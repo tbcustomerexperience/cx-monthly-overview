@@ -217,6 +217,24 @@ body.edit #abar{display:flex}body.edit #deck{top:54px}
 .cmp td:first-child,.cmp th:first-child{text-align:left}
 .cmp .dif{color:var(--bad);font-weight:600}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* edição das redes direto no slide */
+.ein{width:100%;border:1.5px dashed var(--gold);background:#FFFDF7;border-radius:6px;padding:6px 8px;font:inherit;color:var(--ink)}
+.ein:focus{outline:none;border-style:solid;background:#fff;box-shadow:0 0 0 3px rgba(184,154,94,.18)}
+.etile{padding-top:12px}.etile .del{top:6px;right:6px;width:20px;height:20px;font-size:12px;opacity:0;transition:.15s}.etile:hover .del{opacity:1}
+.elabel{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--ink-soft);padding:4px 6px;width:calc(100% - 22px)}
+.eval{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:32px;line-height:1.1;margin:6px 0 4px;padding:2px 8px}
+.eprev{font-size:11.5px;color:var(--ink-soft);min-height:16px}.evar{font-size:11px;color:var(--ink-soft);display:flex;align-items:center;gap:6px}.evar .ein{width:90px;padding:3px 6px}
+.eadd{border:1.5px dashed var(--line);background:transparent;color:var(--green-deep);font-weight:600;font-size:14px;cursor:pointer;box-shadow:none;border-left-width:1.5px}
+.eadd:hover{background:#fff;border-color:var(--gold)}
+.eph{position:relative;height:220px;border-radius:8px;border:1.5px dashed var(--gold);background:#FFFDF7 center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;margin-bottom:10px;color:var(--ink-soft);font-size:13px;font-weight:600}
+.eph small{font-weight:400;font-size:11px}.eph.tall{height:100%;min-height:320px;margin:0}
+.eph.tem span{opacity:0;background:rgba(31,58,42,.78);color:#fff;padding:6px 12px;border-radius:6px;transition:.15s}.eph.tem:hover span{opacity:1}
+.eph:hover,.eph:focus{border-style:solid;outline:none}
+.eph-x{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;border:0;background:var(--bad);color:#fff;cursor:pointer}
+.ecard .ecampo{font-weight:600;color:var(--green-deep);margin-bottom:8px}.etx{resize:vertical;font-size:13px;line-height:1.55}
+.ecard.epost{display:grid;grid-template-columns:300px 1fr;gap:20px;margin-top:0}.eposts{display:grid;gap:16px}
+.ecard.epost .ecampo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;font-weight:500}
+.eperfil{align-items:center;margin:-10px 0 16px}.eperfil label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink-soft)}.enome{width:260px}
 /* formulário das redes */
 .ed-card{position:absolute;top:8px;left:8px;z-index:3;margin:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .card.post .ed-card,.card.hl .ed-card{top:10px;left:10px}
@@ -618,30 +636,92 @@ function varTile(k,sec,m){const x=variacao(k,sec,m);
   return`<span class="delta ${s>0?'good':s<0?'bad':'flat'}"${x.auto?` data-tip="${esc(mesAb(prevId(MID)))}: ${esc(fmt(x.b,m.f))}"`:''}>${s>0?'▲':s<0?'▼':'■'} ${nf(Math.abs(x.d),1).replace(',0','')}${x.pp?' p.p.':'%'}${ab}</span>`}
 const rot=(k,campo,pad)=>{const r=M.redes[k];r.rotulos=r.rotulos||{};return ed(`M.redes.${k}.rotulos.${campo}`,esc(r.rotulos[campo]||pad))};
 function metTiles(k,sec){return`<div class="grid g4">${metricas(M.redes[k],sec).map(m=>`<div class="tile"><div class="t-label">${esc(m.rotulo)}</div><div class="t-val">${fmt(m.v,m.f)}</div><div>${varTile(k,sec,m)}</div></div>`).join('')}</div>`}
+/* ---------- redes: visualização e edição direto no slide ---------- */
+const vaz=x=>!x||(!x.img&&!(x.texto||'').trim()&&!(x.titulo||'').trim()&&!(x.perfil||'').trim());
+const einp=(path,val,ph,cls='',t='')=>`<input class="ein ${cls}" data-p="${path}"${t?` data-t="${t}"`:''} value="${esc(val??'')}" placeholder="${esc(ph)}">`;
+const etxt=(path,val,ph,rows=4)=>`<textarea class="ein etx" data-p="${path}" rows="${rows}" placeholder="${esc(ph)}">${esc(val??'')}</textarea>`;
+function eslot(path,src,cls=''){return`<div class="eph ${cls}${src?' tem':''}" data-ph="${path}" style="background-image:url('${esc(src||'')}')" tabindex="0"><span>${src?'Trocar foto':'＋ Foto<br><small>clique ou cole o print (Ctrl+V)</small>'}</span>${src?`<button class="eph-x" data-phx="${path}" title="Remover foto">×</button>`:''}</div>`}
+function metEdit(k,sec){
+  const arr=metricas(M.redes[k],sec);
+  return`<div class="grid g4">${arr.map((m,i)=>{const b=antes(k,sec,m);const base=`M.redes.${k}.${sec}.${i}`;
+    return`<div class="tile etile"><button class="del" data-mdel="${k}|${sec}|${i}" title="Remover métrica">×</button>
+      ${einp(base+'.rotulo',m.rotulo,'Nome da métrica','elabel')}
+      ${einp(base+'.v',isN(m.v)?fmt(m.v,m.f):'','digite','eval','met')}
+      <div class="eprev">${isN(b)?`${mesAb(prevId(MID))}: <b>${fmt(b,m.f)}</b>`:''}</div>
+      <div data-var="${k}|${sec}|${i}">${isN(b)?varTile(k,sec,m):`<label class="evar">variação % ${einp(base+'.var',isN(m.var)?nf(m.var,2).replace(/,00$/,''):'','ex.: −19','','num')}</label>`}</div></div>`}).join('')}
+</div><button class="ed-btn" data-madd="${k}|${sec}">＋ Adicionar métrica</button>`;
+}
+function perfilBar(k){const r=M.redes[k];return EDIT?`<div class="slide-acts eperfil"><label>Perfil ${einp(`M.redes.${k}.nome`,r.nome,'Nome do perfil','enome')}</label><button class="abtn" data-acao="novoPerfil">＋ Outro perfil</button><button class="abtn" data-acao="delPerfil" data-k="${k}">Remover perfil</button></div>`:''}
+function cardEdit(k,lista,j,x,campo,ph,cls=''){const base=`M.redes.${k}.${lista}.${j}`;
+  return`<div class="card hl rel ecard ${cls}">${x&&!vaz(x)?`<button class="del" data-del="M.redes.${k}.${lista}" data-i="${j}" title="Remover">×</button>`:''}
+    ${eslot(base+'.img',x?.img,cls==='epost'?'tall':'')}<div>${einp(base+'.'+campo,x?.[campo],ph,'ecampo')}${etxt(base+'.texto',x?.texto,'Texto: descreva o conteúdo em 2 ou 3 frases',cls==='epost'?7:5)}</div></div>`}
+function slots(k,lista,campo,ph,min=3,cls=''){const arr=(M.redes[k][lista]||[]);const n=Math.max(min,arr.length+(arr.length>=min?0:0));
+  let h='';for(let j=0;j<Math.max(n,arr.length);j++)h+=cardEdit(k,lista,j,arr[j],campo,ph,cls);
+  return h+`<button class="ed-btn" data-addslot="${k}|${lista}">＋ Adicionar mais um</button>`}
 function S_proprias(k){
   const r=M.redes?.[k];if(!r)return'';
   const best=metricas(r,'proprias').map(m=>({l:m.rotulo,x:variacao(k,'proprias',m)})).filter(o=>o.x&&!o.x.pp).sort((a,b)=>Math.abs(b.x.d)-Math.abs(a.x.d))[0];
   const auto=best?`${best.l}: ${best.x.d>=0?'alta':'queda'} de ${nf(Math.abs(best.x.d),1)}% no perfil ${r.nome}`:`Métricas do perfil ${r.nome}`;
-  const posts=(r.posts||[]).map((x,j)=>`<div class="card post rel mt">${edBtn(`post|${k}|${j}`)}<button class="del" data-del="M.redes.${k}.posts" data-i="${j}">×</button>${photo(x.img,'tall')}<div><div class="eyebrow">${rot(k,'post','Publicação em destaque')}</div><h4>${esc(x.titulo)}</h4><p>${esc(x.texto)}</p></div></div>`).join('');
-  return`${head('redes_'+k,'Métricas proprietárias · '+r.nome,auto,mesNome(MID))}
-  ${metTiles(k,'proprias')}${edBtn(`proprias|${k}`,'✎ Editar números e perfil','')}
-  ${posts}${edBtn(`post|${k}|novo`,'+ Adicionar publicação','')} <button class="ed-btn" data-acao="novoPerfil">+ Adicionar outro perfil</button>`;
+  const h=head('redes_'+k,'Métricas proprietárias · '+r.nome,auto,mesNome(MID));
+  if(EDIT)return`${h}${perfilBar(k)}${metEdit(k,'proprias')}
+    <div class="eyebrow" style="margin:22px 0 8px">${rot(k,'post','Publicação em destaque')}</div>
+    <div class="eposts">${slots(k,'posts','titulo','Título da publicação',1,'epost')}</div>`;
+  const posts=(r.posts||[]).filter(x=>!vaz(x)).map(x=>`<div class="card post mt">${photo(x.img,'tall')}<div><div class="eyebrow">${esc(r.rotulos?.post||'Publicação em destaque')}</div><h4>${esc(x.titulo)}</h4><p>${esc(x.texto)}</p></div></div>`).join('');
+  return`${h}${metTiles(k,'proprias')}${posts}`;
 }
 function S_listening(k){
   const r=M.redes?.[k];if(!r)return'';const L=metricas(r,'listening');const g=kk=>L.find(m=>m.k===kk);
   const auto=isN(g('sentimento')?.v)?`Sentimento positivo em ${nf(g('sentimento').v,0)}% das menções${isN(g('alcance')?.v)?` e alcance potencial de ${compact(g('alcance').v).replace(' mi',' milhões')}`:''}`:'Social listening';
+  const h=head('listening_'+k,'Social listening · '+r.nome,auto,mesNome(MID));
+  const titRank=esc(r.rotulos?.ranking||'Influenciadores — ranking');
+  if(EDIT)return`${h}${metEdit(k,'listening')}
+    <div class="grid mt" style="grid-template-columns:300px 1fr;gap:16px;align-items:start"><div class="card"><h3>${rot(k,'ranking','Influenciadores — ranking')}</h3>
+      <textarea class="ein etx" data-rank="${k}" rows="12" placeholder="Um perfil por linha, na ordem do ranking&#10;taniabulhoes&#10;FB pagina (outra rede: comece com FB, TT, YT)">${esc((r.ranking||[]).map(x=>(x.rede&&x.rede!=='IG'?x.rede+' ':'')+x.perfil).join('\n'))}</textarea>
+      <p class="fh">Um perfil por linha. Instagram é o padrão.</p></div>
+      <div class="grid g3">${slots(k,'destaques','perfil','@perfil')}</div></div>`;
   const rank=(r.ranking||[]).map((x,j)=>`<li><span class="pos">${String(j+1).padStart(2,'0')}</span><span class="net">${esc(x.rede)}</span>${esc(x.perfil)}</li>`).join('');
-  const hl=(r.destaques||[]).map((x,j)=>`<div class="card hl rel">${edBtn(`destaque|${k}|${j}`)}<button class="del" data-del="M.redes.${k}.destaques" data-i="${j}">×</button>${photo(x.img)}<h4>${esc(x.perfil)}</h4><p>${esc(x.texto)}</p></div>`).join('');
-  return`${head('listening_'+k,'Social listening · '+r.nome,auto,mesNome(MID))}
-  ${metTiles(k,'listening')}${edBtn(`listening|${k}`,'✎ Editar números','')}
-  <div class="grid mt" style="grid-template-columns:300px 1fr;gap:16px"><div class="card"><h3>${rot(k,'ranking','Influenciadores — ranking')}</h3><ul class="rank">${rank||'<li class="none">Nenhum perfil.</li>'}</ul>${edBtn(`ranking|${k}`,'✎ Editar ranking','')}</div>
-  <div><div class="grid g3">${hl}</div>${edBtn(`destaque|${k}|novo`,'+ Adicionar destaque','')}</div></div>`;
+  const hl=(r.destaques||[]).filter(x=>!vaz(x)).map(x=>`<div class="card hl">${x.img?photo(x.img):''}<h4>${esc(x.perfil)}</h4><p>${esc(x.texto)}</p></div>`).join('');
+  return`${h}${metTiles(k,'listening')}
+  <div class="grid mt" style="grid-template-columns:300px 1fr;gap:16px"><div class="card"><h3>${titRank}</h3><ul class="rank">${rank||'<li class="none">Nenhum perfil.</li>'}</ul></div>
+  <div class="grid g3">${hl}</div></div>`;
 }
 function S_aconteceu(k){
-  const r=M.redes?.[k];if(!r||!(r.aconteceu||[]).length&&!EDIT)return'';
-  const cards=(r.aconteceu||[]).map((x,j)=>`<div class="card hl rel">${edBtn(`aconteceu|${k}|${j}`)}<button class="del" data-del="M.redes.${k}.aconteceu" data-i="${j}">×</button>${photo(x.img)}<h4>${esc(x.titulo)}</h4><p>${esc(x.texto)}</p></div>`).join('');
-  return`${head('aconteceu_'+k,'Aconteceu nas redes · '+r.nome,'Conteúdos que merecem destaque',mesNome(MID))}<div class="grid g3">${cards}</div>${edBtn(`aconteceu|${k}|novo`,'+ Adicionar destaque','')}`;
+  const r=M.redes?.[k];if(!r)return'';const items=(r.aconteceu||[]).filter(x=>!vaz(x));
+  if(!items.length&&!EDIT)return'';
+  const h=head('aconteceu_'+k,'Aconteceu nas redes · '+r.nome,'Conteúdos que merecem destaque',mesNome(MID));
+  if(EDIT)return`${h}<div class="grid g3">${slots(k,'aconteceu','titulo','Título')}</div>`;
+  return`${h}<div class="grid g3">${items.map(x=>`<div class="card hl">${x.img?photo(x.img):''}<h4>${esc(x.titulo)}</h4><p>${esc(x.texto)}</p></div>`).join('')}</div>`;
 }
+
+/* edição direto no slide: campos, fotos, métricas */
+function inferF(txt,f){const t=String(txt).toLowerCase();if(/%/.test(t))return'pct';if(/\bmi\b|mil\b|milh/.test(t))return'compact';if(/^\s*\d+,\d+\s*$/.test(t))return'dec2';return f||'int'}
+document.addEventListener('change',e=>{const el=e.target;if(!EDIT)return;
+  if(el.dataset.rank){const r=M.redes[el.dataset.rank];r.ranking=el.value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(IG|FB|TT|TK|YT|X|LI)\s+(.+)$/i);return m?{rede:m[1].toUpperCase(),perfil:m[2].replace(/^@/,'')}:{rede:'IG',perfil:l.replace(/^@/,'')}});saveDraft();return}
+  if(!el.classList.contains('ein')||!el.dataset.p)return;const p=el.dataset.p,t=el.dataset.t;
+  if(t==='met'){const base=p.replace(/\.v$/,'');const m=getP(base);m.f=inferF(el.value,m.f);setP(p,parseNum(el.value));
+    if(isN(m.v))el.value=fmt(m.v,m.f);const [,,k,sec,i]=base.split('.');const box=document.querySelector(`[data-var="${k}|${sec}|${i}"]`);if(box&&isN(antes(k,sec,m)))box.innerHTML=varTile(k,sec,m)}
+  else if(t==='num')setP(p,parseNum(String(el.value).replace('−','-')));
+  else{let v=el.value.trim();if(el.classList.contains('ecampo')&&/\.perfil$/.test(p)&&v&&!v.startsWith('@'))v='@'+v,el.value=v;setP(p,v)}
+  saveDraft();
+  if(/\.nome$/.test(p)){const k=p.split('.')[2];document.querySelectorAll('#nav li').forEach(()=>{});setTimeout(render,0)}
+});
+let PH_ALVO=null;
+document.addEventListener('mouseover',e=>{const s=e.target.closest?.('.eph');if(s)PH_ALVO=s.dataset.ph});
+document.addEventListener('focusin',e=>{const s=e.target.closest?.('.eph');if(s)PH_ALVO=s.dataset.ph});
+async function poeFoto(path,file){setP(path,await lerImagem(file));saveDraft();render()}
+document.addEventListener('click',e=>{if(!EDIT)return;
+  const x=e.target.closest('[data-phx]');if(x){e.stopPropagation();setP(x.dataset.phx,'');saveDraft();render();return}
+  const s=e.target.closest('.eph');if(s){PH_ALVO=s.dataset.ph;$('#fFile').dataset.alvo=s.dataset.ph;$('#fFile').click();return}
+  const md=e.target.closest('[data-mdel]');if(md){const[k,sec,i]=md.dataset.mdel.split('|');metricas(M.redes[k],sec).splice(+i,1);saveDraft();render();return}
+  const ma=e.target.closest('[data-madd]');if(ma){const[k,sec]=ma.dataset.madd.split('|');metricas(M.redes[k],sec).push({k:'m'+Date.now().toString(36),rotulo:'Nova métrica',f:'',v:null,var:null});saveDraft();render();
+    setTimeout(()=>{const ins=document.querySelectorAll('.slide.on .elabel');const l=ins[ins.length-1];l&&(l.focus(),l.select())},30);return}
+  const as=e.target.closest('[data-addslot]');if(as){const[k,lista]=as.dataset.addslot.split('|');const a=M.redes[k][lista]=M.redes[k][lista]||[];const min=lista==='posts'?1:3;while(a.length<min)a.push({});a.push({});saveDraft();render();return}
+  const dp=e.target.closest('[data-acao="delPerfil"]');if(dp){const k=dp.dataset.k;if(confirm(`Remover o perfil "${M.redes[k].nome}" deste mês?`)){delete M.redes[k];saveDraft();render()}}
+});
+document.addEventListener('paste',e=>{if(!EDIT||!PH_ALVO||$('#formBox').style.display==='flex')return;
+  const it=[...(e.clipboardData?.items||[])].find(x=>x.type.startsWith('image/'));if(!it)return;e.preventDefault();poeFoto(PH_ALVO,it.getAsFile())});
+document.addEventListener('dragover',e=>{if(EDIT&&e.target.closest?.('.eph'))e.preventDefault()});
+document.addEventListener('drop',e=>{const s=e.target.closest?.('.eph');if(!EDIT||!s)return;e.preventDefault();const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))poeFoto(s.dataset.ph,f)});
 
 /* ---------- formulários das redes ---------- */
 const MET_OLD={proprias:[['seguidores','Seguidores','ex.: 884 mil'],['engajamento','Índice de engajamento','ex.: 5,61'],['visualizacoes','Visualizações','ex.: 1,3 mi'],['nao_seguidores','Visualizações de não seguidores (%)','ex.: 27']],
@@ -702,7 +782,7 @@ function abrirForm(spec){
   setTimeout(()=>($('#fCampos input,#fCampos textarea')||{}).focus?.(),50);
 }
 async function setFormImg(file){FORM_IMG=await lerImagem(file);const fp=$('#fPrev');fp.style.backgroundImage=`url('${FORM_IMG}')`;fp.innerHTML=''}
-$('#fFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)setFormImg(f)};
+$('#fFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const al=$('#fFile').dataset.alvo;if(al){$('#fFile').dataset.alvo='';poeFoto(al,f)}else setFormImg(f)};
 document.addEventListener('paste',e=>{if($('#formBox').style.display!=='flex'||!$('#fPrev'))return;const it=[...(e.clipboardData?.items||[])].find(x=>x.type.startsWith('image/'));if(it){e.preventDefault();setFormImg(it.getAsFile())}});
 $('#fForm').onsubmit=e=>{e.preventDefault();FORM_SAVE&&FORM_SAVE();$('#formBox').style.display='none';saveDraft();render()};
 $('#fCancel').onclick=()=>{$('#formBox').style.display='none'};
@@ -910,9 +990,9 @@ function fatos(id){
   const m=id.match(/^(redes|listening|aconteceu)_(.+)$/);
   if(m){const r=M.redes?.[m[2]]||{};
     const mt=sec=>listaMet(r,sec).map(x=>{const v=variacao(m[2],sec,x);return`${x.rotulo}: ${fmt(x.v,x.f)}${v?` (vs. mês anterior: ${v.d>0?'+':''}${nf(v.d,1)}${v.pp?' p.p.':'%'})`:''}`}).join('; ');
-    if(m[1]==='redes')return`Perfil ${r.nome}. `+mt('proprias')+'. Posts em destaque: '+(r.posts||[]).map(p=>p.titulo).join('; ');
-    if(m[1]==='listening')return`Perfil ${r.nome}. `+mt('listening')+'. Destaques: '+(r.destaques||[]).map(d=>d.perfil+' — '+(d.texto||'').slice(0,120)).join(' | ');
-    return`Perfil ${r.nome}. Conteúdos em destaque: `+(r.aconteceu||[]).map(d=>d.titulo).join('; ');}
+    if(m[1]==='redes')return`Perfil ${r.nome}. `+mt('proprias')+'. Posts em destaque: '+(r.posts||[]).filter(x=>!vaz(x)).map(p=>p.titulo).join('; ');
+    if(m[1]==='listening')return`Perfil ${r.nome}. `+mt('listening')+'. Destaques: '+(r.destaques||[]).filter(x=>!vaz(x)).map(d=>d.perfil+' — '+(d.texto||'').slice(0,120)).join(' | ');
+    return`Perfil ${r.nome}. Conteúdos em destaque: `+(r.aconteceu||[]).filter(x=>!vaz(x)).map(d=>d.titulo).join('; ');}
   switch(id){
     case'resumo':return KPIS.map(k=>kv(k.id)).join('. ');
     case'operacao':return isN(o.contatos)?[kv('contatos'),kv('tmr'),kv('sla'),kv('backlog'),`Problemas: ${nf(i.problemas)} (${nf(i.pct_prob,0)}% dos contatos); na entrega: ${nf(i.entrega)} (${nf(i.pct_entrega,0)}% dos problemas)`,'Principais motivos: '+top(o.motivos,o.contatos),'Principais problemas: '+top(o.lista_problemas,o.problemas)].join('. '):'';
