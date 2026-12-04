@@ -807,7 +807,7 @@ function render(keep=true){
   $('#deck').innerHTML=SLIDES.map((s,j)=>`<section class="slide ${s.cls||''}" data-i="${j}">${s.cls?s.html:`<div class="inner">${s.html}</div>`}</section>`).join('');
   let n=0;$('#nav').innerHTML=all.map(s=>s.grp?`<li class="grp">${s.grp}</li>`:`<li data-go="${n}"><span class="n">${String(++n).padStart(2,'0')}</span>${s.nav}</li>`).join('');
   $('#dots').innerHTML=SLIDES.map((_,j)=>`<i data-go="${j}"></i>`).join('');
-  $('#sideMes').textContent='Overview '+mesNome(MID).split(' ')[0];
+  $('#sideMes').textContent='Overview';
   document.title='Overview CX · '+mesNome(MID)+' · Tania Bulhões';
   const idx=keep&&curId?SLIDES.findIndex(s=>s.id===curId):-1;
   go(idx>=0?idx:Math.min(CUR,SLIDES.length-1),true);
