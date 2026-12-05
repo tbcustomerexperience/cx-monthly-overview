@@ -1,0 +1,259 @@
+{
+  "mes": "2026-07",
+  "operacao": {
+    "fonte": "relatório antigo",
+    "motivos": [
+      {
+        "nome": "Solicitação",
+        "pct": 32
+      },
+      {
+        "nome": "Pergunta",
+        "pct": 28
+      },
+      {
+        "nome": "Problema",
+        "pct": 12
+      },
+      {
+        "nome": "Ocorrência",
+        "pct": 8
+      },
+      {
+        "nome": "Spam e Outros",
+        "pct": 19
+      }
+    ],
+    "lista_problemas": [
+      {
+        "nome": "Problemas na Entrega",
+        "pct": 43
+      },
+      {
+        "nome": "Produto com Defeito",
+        "pct": 23
+      },
+      {
+        "nome": "Produto com Avaria",
+        "pct": 12
+      },
+      {
+        "nome": "Reclame Aqui",
+        "pct": 10
+      },
+      {
+        "nome": "Falta de Produto",
+        "pct": 4
+      }
+    ],
+    "tmr": 4,
+    "backlog": 96,
+    "sla": 79,
+    "contatos": 1240,
+    "problemas": 130,
+    "entrega": 56
+  },
+  "csat": {
+    "fonte": "relatório antigo",
+    "mes": 93,
+    "acumulado": 88,
+    "respostas_acum": 129
+  },
+  "redes": {
+    "tb": {
+      "nome": "Tania Bulhões",
+      "rotulos": {},
+      "posts": [
+        {
+          "img": "img/2026-07/tb-post-1.jpg",
+          "titulo": "Eclipse Borboletas",
+          "texto": "Com mais de 42 mil visualizações, este post trouxe 11 novos. Esses números superam qualquer outro conteúdo do mes pasado."
+        }
+      ],
+      "ranking": [
+        {
+          "rede": "IG",
+          "perfil": "taniabulhoes"
+        },
+        {
+          "rede": "IG",
+          "perfil": "amandforster"
+        },
+        {
+          "rede": "IG",
+          "perfil": "taniabulhoesperfumes"
+        },
+        {
+          "rede": "IG",
+          "perfil": "garimpodovlad"
+        },
+        {
+          "rede": "IG",
+          "perfil": "isabela.mac"
+        },
+        {
+          "rede": "IG",
+          "perfil": "dranataliadaniela"
+        },
+        {
+          "rede": "IG",
+          "perfil": "dandynhabarbosa"
+        },
+        {
+          "rede": "IG",
+          "perfil": "chriscastro"
+        },
+        {
+          "rede": "IG",
+          "perfil": "Heaven"
+        },
+        {
+          "rede": "IG",
+          "perfil": "leilarestaurante"
+        }
+      ],
+      "destaques": [
+        {
+          "img": "img/2026-07/tb-sl-1.jpg",
+          "perfil": "@mabatistaa",
+          "texto": "Compartilhou seus destaques do mês de julho, incluindo uma caneca Carinhas entre as peças apresentadas."
+        },
+        {
+          "img": "img/2026-07/tb-sl-2.jpg",
+          "perfil": "@nataliaemurilo",
+          "texto": "O casal mostrou itens da coleção Diário da Casa Nova em seu novo lar."
+        },
+        {
+          "img": "img/2026-07/tb-sl-3.jpg",
+          "perfil": "@nataliaemurilo",
+          "texto": "Reforçando a boa receptividade de conteúdos que apresentam os produtos em contextos reais de uso."
+        }
+      ],
+      "aconteceu": [
+        {
+          "img": "img/2026-07/tb-redes-1.jpg",
+          "titulo": "",
+          "texto": "Entre os principais destaques do mês de julho, a visita da influenciadora Betina à loja de Belvedere gerou excelente repercussão, aproximando o público da experiência em loja e reforçando a conexão com a marca."
+        },
+        {
+          "img": "img/2026-07/tb-redes-2.jpg",
+          "titulo": "",
+          "texto": "Outro conteúdo de destaque foi o vídeo da influenciadora Naty Cury visitando o Outlet de São Paulo. A publicação despertou grande interesse da audiência, refletido no alto volume de comentários e mensagens solicitando a localização da loja e o contato das consultoras para atendimento."
+        },
+        {
+          "img": "img/2026-07/tb-redes-3.jpg",
+          "titulo": "",
+          "texto": "Também se destacou o conteúdo da influenciadora Chris Castro, que compartilhou seus três perfumes nacionais favoritos do momento. A publicação gerou engajamento expressivo e contribuiu para ampliar a visibilidade das fragrâncias da marca por meio de uma recomendação espontânea e de credibilidade."
+        }
+      ],
+      "proprias": [
+        {
+          "k": "seguidores",
+          "rotulo": "Seguidores",
+          "f": "compact",
+          "v": 866000,
+          "var": null
+        },
+        {
+          "k": "engajamento",
+          "rotulo": "Índice de Engajamento",
+          "f": "dec2",
+          "v": 5.58,
+          "var": -10.57
+        },
+        {
+          "k": "visualizacoes",
+          "rotulo": "Visualizações",
+          "f": "compact",
+          "v": 1300000,
+          "var": 0
+        },
+        {
+          "k": "nao_seguidores",
+          "rotulo": "Visualizações de não seguidores",
+          "f": "pct",
+          "v": 19,
+          "var": 2
+        }
+      ],
+      "listening": [
+        {
+          "k": "publicacoes",
+          "rotulo": "Total de Publicações",
+          "f": "int",
+          "v": 348,
+          "var": 13
+        },
+        {
+          "k": "usuarios",
+          "rotulo": "Total de Usuários",
+          "f": "int",
+          "v": 261,
+          "var": 31
+        },
+        {
+          "k": "alcance",
+          "rotulo": "Alcance Potencial",
+          "f": "int",
+          "v": 1122363,
+          "var": -11
+        },
+        {
+          "k": "sentimento",
+          "rotulo": "Termômetro de Sentimento",
+          "f": "pct",
+          "v": 76,
+          "var": null
+        }
+      ]
+    }
+  },
+  "titulos": {},
+  "importado_de": "julho-2026.html",
+  "reclameaqui": {
+    "reputacao": "ÓTIMO",
+    "nota": 8.3,
+    "respondidas": 94.3,
+    "voltariam": 75,
+    "solucao": 87.5,
+    "nota_consumidor": 7.5,
+    "motivos": [
+      {
+        "motivo": "Produto com defeito",
+        "reclamacoes": 4,
+        "respondidas": 100,
+        "avaliadas": 75,
+        "resolvidas": 100,
+        "voltaria": 100,
+        "nota": 9
+      },
+      {
+        "motivo": "Baixa Qualidade",
+        "reclamacoes": 4,
+        "respondidas": 75,
+        "avaliadas": 50,
+        "resolvidas": 100,
+        "voltaria": 100,
+        "nota": 10
+      },
+      {
+        "motivo": "Atraso na entrega",
+        "reclamacoes": 3,
+        "respondidas": 33.33,
+        "avaliadas": 33.33,
+        "resolvidas": 100,
+        "voltaria": 100,
+        "nota": 8
+      },
+      {
+        "motivo": "Atendimento Loja",
+        "reclamacoes": 1,
+        "respondidas": 100,
+        "avaliadas": 0,
+        "resolvidas": null,
+        "voltaria": null,
+        "nota": null
+      }
+    ]
+  }
+}
