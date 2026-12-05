@@ -1,0 +1,254 @@
+{
+  "mes": "2026-11",
+  "operacao": {
+    "fonte": "zendesk",
+    "motivos": [],
+    "lista_problemas": []
+  },
+  "csat": {
+    "fonte": "zendesk"
+  },
+  "redes": {
+    "tb": {
+      "nome": "Tania Bulhões",
+      "rotulos": {},
+      "posts": [
+        {
+          "img": "img/2026-11/tb-post-1.jpg",
+          "titulo": "Publicação do Bosque",
+          "texto": "Descubra um pouco mais dos detalhes que deram vida à celebração de inauguração do @bosquetaniabulhoes. #BosqueTaniaBulhões #TaniaBulhões"
+        }
+      ],
+      "ranking": [
+        {
+          "rede": "IG",
+          "perfil": "taniabulhoes"
+        },
+        {
+          "rede": "IG",
+          "perfil": "Exame"
+        },
+        {
+          "rede": "FB",
+          "perfil": "Tania Bulhões"
+        },
+        {
+          "rede": "IG",
+          "perfil": "renatoaguiarfestas"
+        },
+        {
+          "rede": "IG",
+          "perfil": "isabela.mac"
+        },
+        {
+          "rede": "IG",
+          "perfil": "amandforster"
+        },
+        {
+          "rede": "IG",
+          "perfil": "thaisrodrigues"
+        },
+        {
+          "rede": "IG",
+          "perfil": "guitakahashi"
+        },
+        {
+          "rede": "IG",
+          "perfil": "rafael_kadomoto"
+        },
+        {
+          "rede": "IG",
+          "perfil": "juferraz"
+        }
+      ],
+      "destaques": [
+        {
+          "img": "img/2026-11/tb-sl-1.jpg",
+          "perfil": "@amandforster",
+          "texto": ""
+        },
+        {
+          "img": "img/2026-11/tb-sl-2.jpg",
+          "perfil": "@exame",
+          "texto": ""
+        },
+        {
+          "img": "img/2026-11/tb-sl-3.jpg",
+          "perfil": "@ricardo__cardim",
+          "texto": ""
+        }
+      ],
+      "aconteceu": [],
+      "proprias": [
+        {
+          "k": "seguidores",
+          "rotulo": "Seguidores",
+          "f": "compact",
+          "v": 891000,
+          "var": null
+        },
+        {
+          "k": "engajamento",
+          "rotulo": "Índice de Engajamento",
+          "f": "dec2",
+          "v": 7.83,
+          "var": null
+        },
+        {
+          "k": "visualizacoes",
+          "rotulo": "Visualizações",
+          "f": "compact",
+          "v": 1200000,
+          "var": null
+        },
+        {
+          "k": "nao_seguidores",
+          "rotulo": "Visualizações de não seguidores",
+          "f": "pct",
+          "v": 36,
+          "var": null
+        }
+      ],
+      "listening": [
+        {
+          "k": "publicacoes",
+          "rotulo": "Total de Publicações",
+          "f": "int",
+          "v": 430,
+          "var": null
+        },
+        {
+          "k": "usuarios",
+          "rotulo": "Total de Usuários",
+          "f": "int",
+          "v": 324,
+          "var": null
+        },
+        {
+          "k": "alcance",
+          "rotulo": "Alcance Potencial",
+          "f": "int",
+          "v": 3022923,
+          "var": null
+        },
+        {
+          "k": "sentimento",
+          "rotulo": "Termômetro de Sentimento",
+          "f": "pct",
+          "v": 83.1,
+          "var": null
+        }
+      ]
+    },
+    "perfumes": {
+      "nome": "Tania Bulhões Perfumes",
+      "rotulos": {},
+      "proprias": [
+        {
+          "k": "seguidores",
+          "rotulo": "Seguidores",
+          "f": "compact",
+          "v": null,
+          "var": null
+        },
+        {
+          "k": "engajamento",
+          "rotulo": "Índice de engajamento",
+          "f": "dec2",
+          "v": null,
+          "var": null
+        },
+        {
+          "k": "visualizacoes",
+          "rotulo": "Visualizações",
+          "f": "compact",
+          "v": null,
+          "var": null
+        },
+        {
+          "k": "nao_seguidores",
+          "rotulo": "Visualizações de não seguidores",
+          "f": "pct",
+          "v": null,
+          "var": null
+        }
+      ],
+      "listening": [
+        {
+          "k": "publicacoes",
+          "rotulo": "Total de publicações",
+          "f": "int",
+          "v": null,
+          "var": null
+        },
+        {
+          "k": "usuarios",
+          "rotulo": "Total de usuários",
+          "f": "int",
+          "v": null,
+          "var": null
+        },
+        {
+          "k": "alcance",
+          "rotulo": "Alcance potencial",
+          "f": "int",
+          "v": null,
+          "var": null
+        },
+        {
+          "k": "sentimento",
+          "rotulo": "Termômetro de sentimento",
+          "f": "pct",
+          "v": null,
+          "var": null
+        }
+      ],
+      "posts": [],
+      "ranking": [
+        {
+          "rede": "IG",
+          "perfil": "pribarreto"
+        },
+        {
+          "rede": "IG",
+          "perfil": "taniabulhoesperfumes"
+        },
+        {
+          "rede": "IG",
+          "perfil": "vamosreceber"
+        },
+        {
+          "rede": "IG",
+          "perfil": "dicaseachadosdaanie"
+        },
+        {
+          "rede": "IG",
+          "perfil": "drataisvenancio"
+        },
+        {
+          "rede": "IG",
+          "perfil": "casasuloficial"
+        },
+        {
+          "rede": "IG",
+          "perfil": "vilaromanashopping"
+        },
+        {
+          "rede": "IG",
+          "perfil": "helenamattos"
+        }
+      ],
+      "destaques": [],
+      "aconteceu": []
+    }
+  },
+  "titulos": {},
+  "importado_de": "setembro-2026.html (slides visíveis: redes de novembro)",
+  "reclameaqui": {
+    "reputacao": "ÓTIMO",
+    "motivos": []
+  },
+  "trocas": {
+    "motivos": []
+  }
+}
