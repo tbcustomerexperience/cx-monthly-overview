@@ -1,0 +1,263 @@
+{
+  "mes": "2026-08",
+  "operacao": {
+    "fonte": "relatório antigo",
+    "motivos": [
+      {
+        "nome": "Disponibilidade de Produto",
+        "pct": 14
+      },
+      {
+        "nome": "Problemas na Entrega",
+        "pct": 11
+      },
+      {
+        "nome": "Vendas",
+        "pct": 10
+      },
+      {
+        "nome": "Informações de loja física",
+        "pct": 10
+      },
+      {
+        "nome": "Rastreio",
+        "pct": 5
+      },
+      {
+        "nome": "Demais motivos",
+        "pct": 50
+      }
+    ],
+    "lista_problemas": [
+      {
+        "nome": "Problemas na Entrega",
+        "pct": 60
+      },
+      {
+        "nome": "Atraso no atendimento do pedido",
+        "pct": 7
+      },
+      {
+        "nome": "Produto com Avaria",
+        "pct": 5
+      },
+      {
+        "nome": "Reclame Aqui",
+        "pct": 4
+      },
+      {
+        "nome": "Outros problemas",
+        "pct": 26
+      }
+    ],
+    "tmr": 5,
+    "backlog": 161,
+    "sla": 78,
+    "contatos": 1505,
+    "problemas": 256,
+    "entrega": 154
+  },
+  "csat": {
+    "fonte": "relatório antigo",
+    "mes": 91,
+    "acumulado": 88,
+    "respostas_acum": 1164
+  },
+  "redes": {
+    "tb": {
+      "nome": "Tania Bulhões",
+      "rotulos": {},
+      "posts": [
+        {
+          "img": "img/2026-08/tb-post-1.jpg",
+          "titulo": "20 anos de Chá Branco",
+          "texto": "O conteúdo alcançou mais de 200 mil visualizações e ganhou grande destaque pelo alto nível de engajamento, especialmente pelo volume de comentários. A combinação entre uma história de marca relevante, a celebração de um marco importante e a participação de Tania gerou forte identificação e despertou o interesse do público em conhecer mais sobre a trajetória do Chá Branco."
+        }
+      ],
+      "ranking": [
+        {
+          "rede": "IG",
+          "perfil": "taniabulhoes"
+        },
+        {
+          "rede": "IG",
+          "perfil": "dicadakika"
+        },
+        {
+          "rede": "IG",
+          "perfil": "amandforster"
+        },
+        {
+          "rede": "IG",
+          "perfil": "chriscastro"
+        },
+        {
+          "rede": "IG",
+          "perfil": "lariduarteoficial"
+        },
+        {
+          "rede": "IG",
+          "perfil": "cacelico"
+        },
+        {
+          "rede": "IG",
+          "perfil": "sophiacitdaily"
+        },
+        {
+          "rede": "IG",
+          "perfil": "djebenfica"
+        },
+        {
+          "rede": "IG",
+          "perfil": "jujulawrence"
+        },
+        {
+          "rede": "IG",
+          "perfil": "thuanymacielb"
+        }
+      ],
+      "destaques": [
+        {
+          "img": "img/2026-08/tb-sl-1.jpg",
+          "perfil": "@gissayuri",
+          "texto": "A influenciadora Gi Sayuri produziu um conteúdo em celebração aos 20 anos de Chá Branco, destacando todos os produtos em visita à loja Conceito."
+        },
+        {
+          "img": "img/2026-08/tb-sl-2.jpg",
+          "perfil": "@itsmeanap",
+          "texto": "Conteúdo em parceria com a influenciadora Ana Paula onde ela destaca o produto Difusor para um lar mais aconchegante, com destaque também para o Veludo Hidratante Chá Branco como momento de autocuidado."
+        },
+        {
+          "img": "img/2026-08/tb-sl-3.jpg",
+          "perfil": "@amandforster",
+          "texto": "Também se destacou o conteúdo da influenciadora Amanda Forster, onde ela transformou o cantinho da casa dela em um Chá da Tarde utilizando a coleção Carinhas."
+        }
+      ],
+      "aconteceu": [
+        {
+          "img": "img/2026-08/tb-redes-1.jpg",
+          "titulo": "",
+          "texto": "Um dos principais destaques foi o conteúdo da influenciadora Chris Castro, que compartilhou suas fragrâncias favoritas da marca. A publicação apresentou um alto nível de engajamento, despertando o interesse da audiência pelos produtos apresentados e reforçando a relevância da perfumaria dentro das conversas sobre a marca."
+        },
+        {
+          "img": "img/2026-08/tb-redes-2.jpg",
+          "titulo": "",
+          "texto": "Também se destacou o conteúdo da influenciadora Amanda Forster, que montou uma mesa posta com produtos Tania Bulhões para receber as mulheres da família. A publicação despertou o interesse da audiência pelos produtos apresentados e reforçou a conexão da marca com momentos especiais de convivência e celebração."
+        },
+        {
+          "img": "img/2026-08/tb-redes-3.jpg",
+          "titulo": "",
+          "texto": "Por fim, a influenciadora Anna Carolina Bassi onde realizou um vídeo mostrando alguns produtos da linha de 20 anos de Chá Branco e como transformar qualquer ambiente em um lar único com os produtos da marca."
+        }
+      ],
+      "proprias": [
+        {
+          "k": "seguidores",
+          "rotulo": "Seguidores",
+          "f": "compact",
+          "v": 877000,
+          "var": 0.89
+        },
+        {
+          "k": "engajamento",
+          "rotulo": "Índice de Engajamento",
+          "f": "dec2",
+          "v": 5.15,
+          "var": 2.86
+        },
+        {
+          "k": "visualizacoes",
+          "rotulo": "Visualizações",
+          "f": "compact",
+          "v": 1400000,
+          "var": 38.14
+        },
+        {
+          "k": "nao_seguidores",
+          "rotulo": "Visualizações de não seguidores",
+          "f": "pct",
+          "v": null,
+          "var": null
+        }
+      ],
+      "listening": [
+        {
+          "k": "publicacoes",
+          "rotulo": "Total de Publicações",
+          "f": "int",
+          "v": 544,
+          "var": 69
+        },
+        {
+          "k": "usuarios",
+          "rotulo": "Total de Usuários",
+          "f": "int",
+          "v": 409,
+          "var": 67
+        },
+        {
+          "k": "alcance",
+          "rotulo": "Alcance Potencial",
+          "f": "int",
+          "v": 2277411,
+          "var": 96
+        },
+        {
+          "k": "sentimento",
+          "rotulo": "Termômetro de Sentimento",
+          "f": "pct",
+          "v": 87,
+          "var": null
+        }
+      ]
+    }
+  },
+  "titulos": {},
+  "importado_de": "agosto-2026.html",
+  "reclameaqui": {
+    "reputacao": "ÓTIMO",
+    "nota": 8.6,
+    "respondidas": 86.5,
+    "voltariam": 86.2,
+    "solucao": 89.7,
+    "nota_consumidor": 8.14,
+    "motivos": [
+      {
+        "motivo": "Produto com defeito",
+        "reclamacoes": 5,
+        "respondidas": 100,
+        "avaliadas": 75,
+        "resolvidas": 100,
+        "voltaria": 100,
+        "nota": 8.7
+      },
+      {
+        "motivo": "Baixa Qualidade",
+        "reclamacoes": 3,
+        "respondidas": 100,
+        "avaliadas": 66.67,
+        "resolvidas": 100,
+        "voltaria": 100,
+        "nota": 6.5
+      },
+      {
+        "motivo": "Atraso na entrega",
+        "reclamacoes": 2,
+        "respondidas": 50,
+        "avaliadas": 0,
+        "resolvidas": null,
+        "voltaria": null,
+        "nota": null
+      },
+      {
+        "motivo": "Atendimento Loja",
+        "reclamacoes": 2,
+        "respondidas": 50,
+        "avaliadas": 50,
+        "resolvidas": 100,
+        "voltaria": 100,
+        "nota": 10
+      }
+    ]
+  }
+}
